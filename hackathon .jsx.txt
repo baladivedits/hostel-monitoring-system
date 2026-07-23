@@ -1,0 +1,1510 @@
+import React, { useState, useEffect, useMemo, useRef, useCallback } from "react";
+import {
+  AreaChart, Area, BarChart, Bar, PieChart, Pie, Cell, XAxis, YAxis,
+  CartesianGrid, Tooltip, ResponsiveContainer, Legend,
+} from "recharts";
+import {
+  Shield, ShieldAlert, ShieldCheck, Camera, CameraOff, Users, UserX,
+  AlertTriangle, Flame, Activity, MapPin, Clock, Bell, Settings as SettingsIcon,
+  LogOut, LayoutDashboard, Video, History, BarChart3, Eye, Search, Filter,
+  ChevronDown, ChevronRight, CheckCircle2, XCircle, TrendingUp, Radio, Wifi,
+  WifiOff, User, Lock, Mail, Download, Grid3x3, Footprints, Zap,
+  ArrowDownCircle, RefreshCw, Menu, X, Sliders, HardDrive, Save, ScanEye,
+  BellRing, Gauge, Building2,
+} from "lucide-react";
+
+/* ------------------------------------------------------------------ */
+/*  Utilities & mock-but-live data generation                          */
+/* ------------------------------------------------------------------ */
+
+function GlobalStyles() {
+  return (
+    <style>{`
+.hg-text-_FF3B4E { color: #FF3B4E; }
+.hg-bg-_FF3B4E-10 { background-color: rgba(255,59,78,0.1); }
+.hg-border-_FF3B4E-30 { border-color: rgba(255,59,78,0.3); }
+.hg-text-_FFB020 { color: #FFB020; }
+.hg-bg-_FFB020-10 { background-color: rgba(255,176,32,0.1); }
+.hg-border-_FFB020-30 { border-color: rgba(255,176,32,0.3); }
+.hg-text-_22D3EE { color: #22D3EE; }
+.hg-bg-_22D3EE-10 { background-color: rgba(34,211,238,0.1); }
+.hg-border-_22D3EE-30 { border-color: rgba(34,211,238,0.3); }
+.hg-text-_64C8A3 { color: #64C8A3; }
+.hg-bg-_64C8A3-10 { background-color: rgba(100,200,163,0.1); }
+.hg-border-_64C8A3-30 { border-color: rgba(100,200,163,0.3); }
+.hg-border-_241F3D { border-color: #241F3D; }
+.hg-bg-_100E22-80 { background-color: rgba(16,14,34,0.8); }
+.hg-shadow-0_0_0_1px_rgba_124_92_255_0_03__0_8px_24px__12px_rgba_124_92_255_0_15_ { box-shadow: 0 0 0 1px rgba(124,92,255,0.03),0 8px 24px -12px rgba(124,92,255,0.15); }
+.hg-text-_7C5CFF { color: #7C5CFF; }
+.hg-text-13px { font-size: 13px; }
+.hg-bg-_7C5CFF-10 { background-color: rgba(124,92,255,0.1); }
+.hg-border-_7C5CFF-30 { border-color: rgba(124,92,255,0.3); }
+.hg-text-10px { font-size: 10px; }
+.hg-shadow-0_8px_24px__12px_rgba_124_92_255_0_15_ { box-shadow: 0 8px 24px -12px rgba(124,92,255,0.15); }
+.hg-text-11px { font-size: 11px; }
+.hg-bg-_241F3D { background-color: #241F3D; }
+.hg-min-h-360px { min-height: 360px; }
+.hg-bg-_0A0818 { background-color: #0A0818; }
+.hg-from-_140F2A { --tw-gradient-from: #140F2A; --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to, rgba(255,255,255,0)); }
+.hg-via-_100C22 { --tw-gradient-stops: var(--tw-gradient-from), #100C22, var(--tw-gradient-to, rgba(255,255,255,0)); }
+.hg-to-_0A0818 { --tw-gradient-to: #0A0818; }
+.hg-opacity-0_06 { opacity: 0.06; }
+.hg-bg-radial_gradient_circle_at_30__20__rgba_47_143_255_0_08__transparent_45___radial_gradient_circle_at_80__80__rgba_57_226_143_0_06__transparent_45__ { background-image: radial-gradient(circle at 30% 20%,rgba(47,143,255,0.08),transparent 45%),radial-gradient(circle at 80% 80%,rgba(57,226,143,0.06),transparent 45%); }
+.hg-from-_7C5CFF-10 { --tw-gradient-from: rgba(124,92,255,0.1); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to, rgba(255,255,255,0)); }
+.hg-animate-scan_4s_linear_infinite { animation: scan 4s linear infinite; }
+.hg-border-_7C5CFF { border-color: #7C5CFF; }
+.hg-bg-_7C5CFF { background-color: #7C5CFF; }
+.hg-text-9px { font-size: 9px; }
+.hg-text-_FFFFFF { color: #FFFFFF; }
+.hg-bg-_FFB020 { background-color: #FFB020; }
+.hg-bg-_0B0A1A { background-color: #0B0A1A; }
+.hg-from-_7C5CFF { --tw-gradient-from: #7C5CFF; --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to, rgba(255,255,255,0)); }
+.hg-to-_22D3EE { --tw-gradient-to: #22D3EE; }
+.hg-hover-bg-_111A2B:hover { background-color: #111A2B; }
+.hg-bg-_FF3B4E { background-color: #FF3B4E; }
+.hg-bg-_100E22 { background-color: #100E22; }
+.hg-bg-_0B0A1A-90 { background-color: rgba(11,10,26,0.9); }
+.hg-focus-border-_7C5CFF-50:focus { border-color: rgba(124,92,255,0.5); }
+.hg-from-_22D3EE { --tw-gradient-from: #22D3EE; --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to, rgba(255,255,255,0)); }
+.hg-to-_7C5CFF { --tw-gradient-to: #7C5CFF; }
+.hg-opacity-0_35 { opacity: 0.35; }
+.hg-blur-120px { filter: blur(120px); }
+.hg-right-8_ { right: 8%; }
+.hg-animate-spin_5s_linear_infinite { animation: spin 5s linear infinite; }
+.hg-accent-_7C5CFF { accent-color: #7C5CFF; }
+.hg-active-scale-0_98:active { transform: scale(0.98); }
+.hg-max-h-380px { max-height: 380px; }
+.hg-text-8px { font-size: 8px; }
+.hg-to-_5B3FE0 { --tw-gradient-to: #5B3FE0; }
+.hg-border-_7C5CFF-40 { border-color: rgba(124,92,255,0.4); }
+.hg-ring-_7C5CFF-60 { --tw-ring-color: rgba(124,92,255,0.6); }
+.hg-divide-_241F3D > :not([hidden]) ~ :not([hidden]) { border-color: #241F3D; }
+.hg-hover-border-_7C5CFF-40:hover { border-color: rgba(124,92,255,0.4); }
+.hg-hover-text-_7C5CFF:hover { color: #7C5CFF; }
+.hg-min-w-720px { min-width: 720px; }
+.hg-hover-bg-_100E22:hover { background-color: #100E22; }
+.hg-accent-_22D3EE { accent-color: #22D3EE; }
+.hg-bg-_06040F { background-color: #06040F; }
+@keyframes scan { 0% { transform: translateY(-40px); } 100% { transform: translateY(400px); } }
+    `}</style>
+  );
+}
+
+let seed = 42;
+function rand() {
+  seed = (seed * 16807) % 2147483647;
+  return (seed - 1) / 2147483646;
+}
+function randInt(min, max) { return Math.floor(rand() * (max - min + 1)) + min; }
+function pick(arr) { return arr[randInt(0, arr.length - 1)]; }
+
+const ZONES = ["Perimeter", "Block A", "Block B", "Mess Hall", "Library", "Parking", "Recreation", "Boundary"];
+
+const CAMERA_DEFS = [
+  { id: "CAM-01", name: "Main Gate", zone: "Perimeter" },
+  { id: "CAM-02", name: "Block A - Entrance", zone: "Block A" },
+  { id: "CAM-03", name: "Block B - Entrance", zone: "Block B" },
+  { id: "CAM-04", name: "Mess Hall", zone: "Mess Hall" },
+  { id: "CAM-05", name: "Library Reading Hall", zone: "Library" },
+  { id: "CAM-06", name: "Parking Area", zone: "Parking" },
+  { id: "CAM-07", name: "Corridor - Floor 1", zone: "Block A" },
+  { id: "CAM-08", name: "Corridor - Floor 2", zone: "Block B" },
+  { id: "CAM-09", name: "Rear Gate", zone: "Perimeter" },
+  { id: "CAM-10", name: "Recreation Room", zone: "Recreation" },
+  { id: "CAM-11", name: "Rooftop Access", zone: "Perimeter" },
+  { id: "CAM-12", name: "Boundary Wall - East", zone: "Boundary" },
+];
+
+const INCIDENT_TYPES = [
+  { key: "intrusion", label: "Intruder Detection", icon: ShieldAlert, color: "#FF3B4E" },
+  { key: "crowd", label: "Crowd Gathering", icon: Users, color: "#22D3EE" },
+  { key: "restricted", label: "Restricted Area Violation", icon: MapPin, color: "#FFB020" },
+  { key: "loitering", label: "Loitering", icon: Footprints, color: "#A78BFA" },
+  { key: "fire", label: "Fire & Smoke", icon: Flame, color: "#FF6B35" },
+  { key: "fall", label: "Fall Detected", icon: ArrowDownCircle, color: "#F472B6" },
+  { key: "fight", label: "Fight Detected", icon: Zap, color: "#FF3B4E" },
+];
+
+function makeCameras() {
+  return CAMERA_DEFS.map((c, i) => ({
+    ...c,
+    online: !(i === 10),
+    personCount: randInt(0, 9),
+    confidence: randInt(91, 99),
+  }));
+}
+
+function timeAgo(ts) {
+  const diff = Math.max(0, Date.now() - ts);
+  const m = Math.floor(diff / 60000);
+  if (m < 1) return "just now";
+  if (m < 60) return `${m}m ago`;
+  const h = Math.floor(m / 60);
+  if (h < 24) return `${h}h ${m % 60}m ago`;
+  return `${Math.floor(h / 24)}d ago`;
+}
+function fmtTime(ts) {
+  return new Date(ts).toLocaleString(undefined, {
+    month: "short", day: "2-digit", hour: "2-digit", minute: "2-digit",
+  });
+}
+
+function makeIncidentHistory(count) {
+  const list = [];
+  const now = Date.now();
+  for (let i = 0; i < count; i++) {
+    const type = pick(INCIDENT_TYPES);
+    const cam = pick(CAMERA_DEFS);
+    const sev = pick(["Critical", "High", "Medium", "Low"]);
+    const ts = now - randInt(0, 60 * 60 * 24 * 14) * 1000;
+    list.push({
+      id: `INC-${(9000 - i).toString().padStart(4, "0")}`,
+      type: type.key, typeLabel: type.label, icon: type.icon, color: type.color,
+      camera: cam.id, cameraName: cam.name, zone: cam.zone,
+      severity: sev,
+      status: rand() > 0.3 ? "Resolved" : "Open",
+      confidence: randInt(84, 99),
+      timestamp: ts,
+    });
+  }
+  return list.sort((a, b) => b.timestamp - a.timestamp);
+}
+
+const SEV_STYLES = {
+  Critical: "hg-text-_FF3B4E hg-bg-_FF3B4E-10 hg-border-_FF3B4E-30",
+  High: "hg-text-_FFB020 hg-bg-_FFB020-10 hg-border-_FFB020-30",
+  Medium: "hg-text-_22D3EE hg-bg-_22D3EE-10 hg-border-_22D3EE-30",
+  Low: "hg-text-_64C8A3 hg-bg-_64C8A3-10 hg-border-_64C8A3-30",
+};
+
+function buildDaily() {
+  const buckets = [];
+  const now = new Date();
+  for (let i = 23; i >= 0; i--) {
+    const h = new Date(now.getTime() - i * 3600 * 1000);
+    buckets.push({
+      label: h.getHours().toString().padStart(2, "0") + ":00",
+      incidents: randInt(0, 6),
+    });
+  }
+  return buckets;
+}
+function buildWeekly() {
+  const days = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+  return days.map((d) => ({
+    day: d,
+    Intrusion: randInt(0, 5),
+    Crowd: randInt(0, 4),
+    Restricted: randInt(0, 3),
+    Loitering: randInt(0, 4),
+    Other: randInt(0, 2),
+  }));
+}
+
+/* ------------------------------------------------------------------ */
+/*  Small UI atoms                                                     */
+/* ------------------------------------------------------------------ */
+
+function Panel({ children, className = "", title, icon: Icon, action }) {
+  return (
+    <div className={`rounded-2xl border hg-border-_241F3D hg-bg-_100E22-80 hg-shadow-0_0_0_1px_rgba_124_92_255_0_03__0_8px_24px__12px_rgba_124_92_255_0_15_ backdrop-blur-sm ${className}`}>
+      {title && (
+        <div className="flex items-center justify-between border-b hg-border-_241F3D px-4 py-3">
+          <div className="flex items-center gap-2">
+            {Icon && <Icon className="h-4 w-4 hg-text-_7C5CFF" />}
+            <h3 className="hg-text-13px font-semibold tracking-wide text-slate-200">{title}</h3>
+          </div>
+          {action}
+        </div>
+      )}
+      <div className="p-4">{children}</div>
+    </div>
+  );
+}
+
+function Badge({ children, tone = "green" }) {
+  const tones = {
+    green: "hg-text-_7C5CFF hg-bg-_7C5CFF-10 hg-border-_7C5CFF-30",
+    blue: "hg-text-_22D3EE hg-bg-_22D3EE-10 hg-border-_22D3EE-30",
+    red: "hg-text-_FF3B4E hg-bg-_FF3B4E-10 hg-border-_FF3B4E-30",
+    amber: "hg-text-_FFB020 hg-bg-_FFB020-10 hg-border-_FFB020-30",
+    slate: "text-slate-400 bg-slate-500/10 border-slate-500/30",
+  };
+  return (
+    <span className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 hg-text-10px font-medium uppercase tracking-wider ${tones[tone]}`}>
+      {children}
+    </span>
+  );
+}
+
+function StatCard({ label, value, sub, icon: Icon, tone = "green", trend }) {
+  const toneColor = { green: "#7C5CFF", blue: "#22D3EE", red: "#FF3B4E", amber: "#FFB020" }[tone];
+  return (
+    <div className="rounded-2xl border hg-border-_241F3D hg-bg-_100E22-80 p-4 hg-shadow-0_8px_24px__12px_rgba_124_92_255_0_15_ transition-transform hover:-translate-y-0.5">
+      <div className="flex items-start justify-between">
+        <div>
+          <p className="hg-text-11px font-medium uppercase tracking-wider text-slate-500">{label}</p>
+          <p className="mt-1.5 font-mono text-2xl font-bold text-slate-100">{value}</p>
+          {sub && <p className="mt-1 hg-text-11px text-slate-500">{sub}</p>}
+        </div>
+        <div className="rounded-lg p-2" style={{ backgroundColor: `${toneColor}1A` }}>
+          <Icon className="h-4 w-4" style={{ color: toneColor }} />
+        </div>
+      </div>
+      {trend && (
+        <div className="mt-2 flex items-center gap-1 hg-text-11px" style={{ color: toneColor }}>
+          <TrendingUp className="h-3 w-3" /> {trend}
+        </div>
+      )}
+    </div>
+  );
+}
+
+function ProgressBar({ value, tone = "green" }) {
+  const color = { green: "#7C5CFF", blue: "#22D3EE", red: "#FF3B4E", amber: "#FFB020" }[tone];
+  return (
+    <div className="h-1.5 w-full overflow-hidden rounded-full hg-bg-_241F3D">
+      <div className="h-full rounded-full transition-all duration-700" style={{ width: `${value}%`, backgroundColor: color }} />
+    </div>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/*  Simulated camera feed tile                                        */
+/* ------------------------------------------------------------------ */
+
+function CameraFeed({ cam, big = false }) {
+  const [now, setNow] = useState(Date.now());
+  const [box, setBox] = useState({ x: 30, y: 25, w: 22, h: 40, show: cam.personCount > 0 });
+  useEffect(() => {
+    const t = setInterval(() => setNow(Date.now()), 1000);
+    return () => clearInterval(t);
+  }, []);
+  useEffect(() => {
+    const t = setInterval(() => {
+      setBox({
+        x: randInt(5, 65), y: randInt(10, 45), w: randInt(14, 24), h: randInt(30, 46),
+        show: rand() > 0.25,
+      });
+    }, 2600);
+    return () => clearInterval(t);
+  }, []);
+
+  if (!cam.online) {
+    return (
+      <div className={`relative flex ${big ? "h-full hg-min-h-360px" : "h-40"} flex-col items-center justify-center gap-2 rounded-lg border hg-border-_241F3D hg-bg-_0A0818`}>
+        <CameraOff className="h-6 w-6 text-slate-600" />
+        <p className="text-xs font-medium text-slate-600">Signal Lost — {cam.id}</p>
+      </div>
+    );
+  }
+
+  return (
+    <div className={`relative overflow-hidden rounded-lg border hg-border-_241F3D bg-gradient-to-br hg-from-_140F2A hg-via-_100C22 hg-to-_0A0818 ${big ? "h-full hg-min-h-360px" : "h-40"}`}>
+      {/* faux surveillance texture */}
+      <div className="absolute inset-0 hg-opacity-0_06" style={{
+        backgroundImage: "repeating-linear-gradient(0deg, #7C5CFF 0px, transparent 1px, transparent 3px)",
+      }} />
+      <div className="absolute inset-0 hg-bg-radial_gradient_circle_at_30__20__rgba_47_143_255_0_08__transparent_45___radial_gradient_circle_at_80__80__rgba_57_226_143_0_06__transparent_45__" />
+
+      {/* scanline sweep */}
+      <div className="absolute inset-0 overflow-hidden">
+        <div className="h-8 w-full bg-gradient-to-b hg-from-_7C5CFF-10 to-transparent hg-animate-scan_4s_linear_infinite" />
+      </div>
+
+      {/* detection bounding box */}
+      {box.show && (
+        <div
+          className="absolute rounded-sm border-2 hg-border-_7C5CFF transition-all duration-1000"
+          style={{ left: `${box.x}%`, top: `${box.y}%`, width: `${box.w}%`, height: `${box.h}%`, boxShadow: "0 0 12px rgba(57,226,143,0.35)" }}
+        >
+          <span className="absolute -top-4 left-0 rounded hg-bg-_7C5CFF px-1 hg-text-9px font-bold hg-text-_FFFFFF">PERSON {randInt(90, 99)}%</span>
+        </div>
+      )}
+
+      {/* overlay chrome */}
+      <div className="absolute left-2 top-2 flex items-center gap-1.5 rounded bg-black/50 px-1.5 py-0.5 backdrop-blur-sm">
+        <span className="h-1.5 w-1.5 animate-pulse rounded-full hg-bg-_FFB020" />
+        <span className="font-mono hg-text-10px font-semibold text-slate-200">SIMULATED</span>
+      </div>
+      <div className="absolute right-2 top-2 rounded bg-black/50 px-1.5 py-0.5 font-mono hg-text-10px hg-text-_7C5CFF backdrop-blur-sm">
+        {cam.id}
+      </div>
+      <div className="absolute bottom-2 left-2 rounded bg-black/50 px-1.5 py-0.5 font-mono hg-text-9px text-slate-300 backdrop-blur-sm">
+        {new Date(now).toLocaleTimeString()}
+      </div>
+      <div className="absolute bottom-2 right-2 flex items-center gap-1 rounded bg-black/50 px-1.5 py-0.5 backdrop-blur-sm">
+        <Users className="h-3 w-3 hg-text-_22D3EE" />
+        <span className="font-mono hg-text-10px hg-text-_22D3EE">{cam.personCount}</span>
+      </div>
+      {!big && (
+        <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent px-2 pb-1 pt-4">
+          <p className="truncate hg-text-11px font-medium text-slate-200">{cam.name}</p>
+        </div>
+      )}
+    </div>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/*  Sidebar / Topbar                                                   */
+/* ------------------------------------------------------------------ */
+
+const NAV = [
+  { key: "dashboard", label: "Dashboard", icon: LayoutDashboard },
+  { key: "live", label: "Live CCTV Monitoring", icon: Video },
+  { key: "detection", label: "Incident Detection", icon: ScanEye },
+  { key: "alerts", label: "Alerts", icon: BellRing },
+  { key: "history", label: "Incident History", icon: History },
+  { key: "reports", label: "Reports & Analytics", icon: BarChart3 },
+  { key: "settings", label: "Settings", icon: SettingsIcon },
+];
+
+function Sidebar({ page, setPage, mobileOpen, setMobileOpen, alertCount }) {
+  return (
+    <>
+      {mobileOpen && (
+        <div className="fixed inset-0 z-40 bg-black/60 lg:hidden" onClick={() => setMobileOpen(false)} />
+      )}
+      <aside className={`fixed z-50 flex h-full w-64 flex-col border-r hg-border-_241F3D hg-bg-_0B0A1A transition-transform duration-200 lg:sticky lg:top-0 lg:translate-x-0 ${mobileOpen ? "translate-x-0" : "-translate-x-full"}`}>
+        <div className="flex items-center gap-2.5 border-b hg-border-_241F3D px-5 py-5">
+          <div className="relative flex h-9 w-9 items-center justify-center rounded-lg bg-gradient-to-br hg-from-_7C5CFF hg-to-_22D3EE">
+            <Shield className="h-5 w-5 hg-text-_FFFFFF" />
+          </div>
+          <div>
+            <p className="text-sm font-bold leading-tight text-slate-100">Hostel Guardian</p>
+            <p className="hg-text-10px font-medium uppercase tracking-wider hg-text-_7C5CFF">AI Security System</p>
+          </div>
+          <button className="ml-auto lg:hidden" onClick={() => setMobileOpen(false)}>
+            <X className="h-5 w-5 text-slate-400" />
+          </button>
+        </div>
+
+        <nav className="flex-1 space-y-1 overflow-y-auto px-3 py-4">
+          {NAV.map((item) => {
+            const active = page === item.key;
+            return (
+              <button
+                key={item.key}
+                onClick={() => { setPage(item.key); setMobileOpen(false); }}
+                className={`group flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors ${
+                  active ? "hg-bg-_7C5CFF-10 hg-text-_7C5CFF" : "text-slate-400 hg-hover-bg-_111A2B hover:text-slate-200"
+                }`}
+              >
+                <item.icon className={`h-4 w-4 ${active ? "hg-text-_7C5CFF" : "text-slate-500 group-hover:text-slate-300"}`} />
+                {item.label}
+                {item.key === "alerts" && alertCount > 0 && (
+                  <span className="ml-auto rounded-full hg-bg-_FF3B4E px-1.5 py-0.5 hg-text-10px font-bold text-white">{alertCount}</span>
+                )}
+              </button>
+            );
+          })}
+        </nav>
+
+        <div className="border-t hg-border-_241F3D p-4">
+          <div className="flex items-center gap-2 rounded-lg border hg-border-_241F3D hg-bg-_100E22 px-3 py-2.5">
+            <span className="relative flex h-2 w-2">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full hg-bg-_7C5CFF opacity-75" />
+              <span className="relative inline-flex h-2 w-2 rounded-full hg-bg-_7C5CFF" />
+            </span>
+            <div>
+              <p className="hg-text-11px font-semibold text-slate-200">System Armed</p>
+              <p className="hg-text-10px text-slate-500">All AI modules operational</p>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </>
+  );
+}
+
+function Topbar({ title, setMobileOpen, alertCount, onLogout }) {
+  const [now, setNow] = useState(new Date());
+  useEffect(() => {
+    const t = setInterval(() => setNow(new Date()), 1000);
+    return () => clearInterval(t);
+  }, []);
+  return (
+    <header className="sticky top-0 z-30 flex items-center gap-3 border-b hg-border-_241F3D hg-bg-_0B0A1A-90 px-4 py-3.5 backdrop-blur-md sm:px-6">
+      <button className="lg:hidden" onClick={() => setMobileOpen(true)}>
+        <Menu className="h-5 w-5 text-slate-400" />
+      </button>
+      <div>
+        <h1 className="text-base font-bold text-slate-100 sm:text-lg">{title}</h1>
+        <p className="hidden font-mono hg-text-11px text-slate-500 sm:block">
+          {now.toLocaleDateString(undefined, { weekday: "long", year: "numeric", month: "long", day: "numeric" })} · {now.toLocaleTimeString()}
+        </p>
+      </div>
+      <div className="ml-auto flex items-center gap-3 sm:gap-4">
+        <div className="relative hidden sm:block">
+          <Search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-500" />
+          <input placeholder="Search cameras, incidents…" className="w-52 rounded-lg border hg-border-_241F3D hg-bg-_100E22 py-2 pl-8 pr-3 text-xs text-slate-300 placeholder:text-slate-600 hg-focus-border-_7C5CFF-50 focus:outline-none" />
+        </div>
+        <button className="relative rounded-lg border hg-border-_241F3D hg-bg-_100E22 p-2">
+          <Bell className="h-4 w-4 text-slate-400" />
+          {alertCount > 0 && <span className="absolute -right-1 -top-1 flex h-4 w-4 items-center justify-center rounded-full hg-bg-_FF3B4E hg-text-9px font-bold text-white">{alertCount}</span>}
+        </button>
+        <button onClick={onLogout} className="flex items-center gap-2 rounded-lg border hg-border-_241F3D hg-bg-_100E22 py-1.5 pl-1.5 pr-3">
+          <div className="flex h-7 w-7 items-center justify-center rounded-md bg-gradient-to-br hg-from-_22D3EE hg-to-_7C5CFF hg-text-11px font-bold hg-text-_FFFFFF">SO</div>
+          <div className="hidden text-left sm:block">
+            <p className="hg-text-11px font-semibold leading-tight text-slate-200">Security Officer</p>
+            <p className="hg-text-10px leading-tight text-slate-500">On Duty</p>
+          </div>
+          <LogOut className="ml-1 h-3.5 w-3.5 text-slate-500" />
+        </button>
+      </div>
+    </header>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/*  Login Page                                                         */
+/* ------------------------------------------------------------------ */
+
+function LoginPage({ onLogin }) {
+  const [mode, setMode] = useState("login"); // login | register
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("officer@hostelguardian.ai");
+  const [password, setPassword] = useState("");
+  const [confirm, setConfirm] = useState("");
+  const [role, setRole] = useState("Security Officer");
+  const [error, setError] = useState("");
+  const [registered, setRegistered] = useState(false);
+
+  function submitLogin(e) {
+    e.preventDefault();
+    if (!email || !password) { setError("Enter your credentials to continue."); return; }
+    setError("");
+    onLogin();
+  }
+
+  function submitRegister(e) {
+    e.preventDefault();
+    if (!name.trim() || !email.trim() || !password || !confirm) { setError("Fill in all fields to create your account."); return; }
+    if (!/^\S+@\S+\.\S+$/.test(email)) { setError("Enter a valid email address."); return; }
+    if (password !== confirm) { setError("Passwords do not match."); return; }
+    if (password.length < 6) { setError("Password must be at least 6 characters."); return; }
+    setError("");
+    setRegistered(true);
+    setTimeout(() => {
+      setRegistered(false);
+      setMode("login");
+      setConfirm("");
+      // keep email + password filled so the user can sign in immediately
+    }, 1200);
+  }
+
+  const pageBg = { backgroundColor: "#06040F", color: "#e2e8f0", colorScheme: "dark" };
+  const cardBg = { backgroundColor: "rgba(11,18,32,0.95)", borderColor: "#241F3D", color: "#e2e8f0" };
+  const fieldBg = { backgroundColor: "#0B0A1A", borderColor: "#241F3D" };
+
+  return (
+    <div className="relative flex min-h-screen items-center justify-center overflow-hidden px-4" style={pageBg}>
+      <div className="absolute inset-0 hg-opacity-0_35" style={{
+        backgroundImage: "linear-gradient(#170F35 1px, transparent 1px), linear-gradient(90deg, #170F35 1px, transparent 1px)",
+        backgroundSize: "42px 42px",
+      }} />
+      <div className="absolute -top-40 left-1/2 h-96 w-96 -translate-x-1/2 rounded-full hg-blur-120px" style={{ backgroundColor: "rgba(57,226,143,0.10)" }} />
+      <div className="absolute bottom-0 right-0 h-96 w-96 rounded-full hg-blur-120px" style={{ backgroundColor: "rgba(47,143,255,0.10)" }} />
+
+      {/* radar signature */}
+      <div className="pointer-events-none absolute hg-right-8_ top-1/2 hidden h-72 w-72 -translate-y-1/2 items-center justify-center rounded-full border lg:flex" style={{ borderColor: "#241F3D" }}>
+        <div className="absolute h-full w-full hg-animate-spin_5s_linear_infinite rounded-full" style={{ background: "conic-gradient(from 0deg, rgba(57,226,143,0.35), transparent 35%)" }} />
+        <div className="h-1/2 w-1/2 rounded-full border" style={{ borderColor: "#241F3D" }} />
+        <div className="absolute h-1/4 w-1/4 rounded-full border" style={{ borderColor: "#241F3D" }} />
+        <Shield className="absolute h-8 w-8" style={{ color: "rgba(57,226,143,0.6)" }} />
+      </div>
+
+      <form onSubmit={mode === "login" ? submitLogin : submitRegister} noValidate className="relative z-10 w-full max-w-sm rounded-2xl border p-8 shadow-2xl backdrop-blur-md" style={cardBg}>
+        <div className="mb-6 flex items-center gap-3">
+          <div className="flex h-11 w-11 items-center justify-center rounded-xl" style={{ background: "linear-gradient(135deg, #7C5CFF, #22D3EE)" }}>
+            <Shield className="h-6 w-6" style={{ color: "#FFFFFF" }} />
+          </div>
+          <div>
+            <p className="text-lg font-bold" style={{ color: "#f1f5f9" }}>Hostel Guardian AI</p>
+            <p className="hg-text-11px font-medium uppercase tracking-wider" style={{ color: "#7C5CFF" }}>Security Operations Console</p>
+          </div>
+        </div>
+
+        <div className="mb-4 flex rounded-lg border p-1" style={fieldBg}>
+          <button type="button" onClick={() => { setMode("login"); setError(""); }} className="flex-1 rounded-md py-1.5 text-xs font-semibold transition-colors" style={mode === "login" ? { backgroundColor: "#7C5CFF", color: "#FFFFFF" } : { color: "#94a3b8" }}>Sign In</button>
+          <button type="button" onClick={() => { setMode("register"); setError(""); }} className="flex-1 rounded-md py-1.5 text-xs font-semibold transition-colors" style={mode === "register" ? { backgroundColor: "#7C5CFF", color: "#FFFFFF" } : { color: "#94a3b8" }}>Register</button>
+        </div>
+
+        {mode === "login" && (
+          <div className="mb-4 flex items-center gap-2 rounded-lg border px-3 py-2" style={fieldBg}>
+            <span className="relative flex h-1.5 w-1.5">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full opacity-75" style={{ backgroundColor: "#7C5CFF" }} />
+              <span className="relative inline-flex h-1.5 w-1.5 rounded-full" style={{ backgroundColor: "#7C5CFF" }} />
+            </span>
+            <p className="hg-text-11px" style={{ color: "#94a3b8" }}>All monitoring systems operational</p>
+          </div>
+        )}
+
+        {mode === "register" && (
+          <>
+            <label className="mb-1 block hg-text-11px font-medium uppercase tracking-wider" style={{ color: "#64748b" }}>Full Name</label>
+            <div className="mb-4 flex items-center gap-2 rounded-lg border px-3 py-2.5" style={fieldBg}>
+              <User className="h-4 w-4" style={{ color: "#64748b" }} />
+              <input value={name} onChange={(e) => setName(e.target.value)} type="text" className="w-full bg-transparent text-sm focus:outline-none" style={{ color: "#e2e8f0" }} placeholder="Jeevan Kumar" />
+            </div>
+          </>
+        )}
+
+        <label className="mb-1 block hg-text-11px font-medium uppercase tracking-wider" style={{ color: "#64748b" }}>Email</label>
+        <div className="mb-4 flex items-center gap-2 rounded-lg border px-3 py-2.5" style={fieldBg}>
+          <Mail className="h-4 w-4" style={{ color: "#64748b" }} />
+          <input value={email} onChange={(e) => setEmail(e.target.value)} type="email" className="w-full bg-transparent text-sm focus:outline-none" style={{ color: "#e2e8f0" }} placeholder="you@hostel.edu" />
+        </div>
+
+        {mode === "register" && (
+          <>
+            <label className="mb-1 block hg-text-11px font-medium uppercase tracking-wider" style={{ color: "#64748b" }}>Role</label>
+            <div className="mb-4 flex items-center gap-2 rounded-lg border px-3 py-2.5" style={fieldBg}>
+              <ShieldCheck className="h-4 w-4" style={{ color: "#64748b" }} />
+              <select value={role} onChange={(e) => setRole(e.target.value)} className="w-full bg-transparent text-sm focus:outline-none" style={{ color: "#e2e8f0" }}>
+                <option style={{ color: "#000" }}>Security Officer</option>
+                <option style={{ color: "#000" }}>Warden</option>
+                <option style={{ color: "#000" }}>Admin</option>
+              </select>
+            </div>
+          </>
+        )}
+
+        <label className="mb-1 block hg-text-11px font-medium uppercase tracking-wider" style={{ color: "#64748b" }}>Password</label>
+        <div className="mb-2 flex items-center gap-2 rounded-lg border px-3 py-2.5" style={fieldBg}>
+          <Lock className="h-4 w-4" style={{ color: "#64748b" }} />
+          <input value={password} onChange={(e) => setPassword(e.target.value)} type="password" className="w-full bg-transparent text-sm focus:outline-none" style={{ color: "#e2e8f0" }} placeholder="••••••••" />
+        </div>
+
+        {mode === "register" && (
+          <>
+            <label className="mb-1 block hg-text-11px font-medium uppercase tracking-wider" style={{ color: "#64748b" }}>Confirm Password</label>
+            <div className="mb-2 flex items-center gap-2 rounded-lg border px-3 py-2.5" style={fieldBg}>
+              <Lock className="h-4 w-4" style={{ color: "#64748b" }} />
+              <input value={confirm} onChange={(e) => setConfirm(e.target.value)} type="password" className="w-full bg-transparent text-sm focus:outline-none" style={{ color: "#e2e8f0" }} placeholder="••••••••" />
+            </div>
+          </>
+        )}
+
+        {error && <p className="mb-2 hg-text-11px" style={{ color: "#FF3B4E" }}>{error}</p>}
+        {registered && <p className="mb-2 hg-text-11px" style={{ color: "#7C5CFF" }}>Account created — you can sign in now.</p>}
+
+        {mode === "login" && (
+          <div className="mb-5 flex items-center justify-between hg-text-11px" style={{ color: "#64748b" }}>
+            <label className="flex items-center gap-1.5"><input type="checkbox" className="hg-accent-_7C5CFF" /> Remember this device</label>
+            <button type="button" className="hover:underline" style={{ color: "#22D3EE" }}>Forgot password?</button>
+          </div>
+        )}
+
+        <button
+          type="submit"
+          onClick={(e) => {
+            // Fallback: some embedded/iframe viewers don't propagate form submit events.
+            // Firing the same handler directly on click guarantees the button always works.
+            e.preventDefault();
+            if (mode === "login") submitLogin(e); else submitRegister(e);
+          }}
+          className="flex w-full items-center justify-center gap-2 rounded-lg py-2.5 text-sm font-semibold transition-opacity hover:opacity-90 hg-active-scale-0_98"
+          style={{ background: "linear-gradient(90deg, #7C5CFF, #5B3FE0)", color: "#FFFFFF", marginTop: mode === "register" ? "1rem" : 0, cursor: "pointer" }}
+        >
+          <ShieldCheck className="h-4 w-4" /> {mode === "login" ? "Sign In Securely" : "Create Account"}
+        </button>
+
+        <p className="mt-4 text-center hg-text-11px" style={{ color: "#64748b" }}>
+          {mode === "login" ? (
+            <>New here? <button type="button" onClick={() => { setMode("register"); setError(""); }} className="font-medium hover:underline" style={{ color: "#7C5CFF" }}>Create an account</button></>
+          ) : (
+            <>Already registered? <button type="button" onClick={() => { setMode("login"); setError(""); }} className="font-medium hover:underline" style={{ color: "#7C5CFF" }}>Sign in</button></>
+          )}
+        </p>
+
+        <p className="mt-5 text-center hg-text-10px" style={{ color: "#475569" }}>Protected by AI-driven anomaly detection · v2.4.1</p>
+      </form>
+    </div>
+  );
+}
+function Fingerprint(props) { return <ShieldCheck {...props} />; }
+
+/* ------------------------------------------------------------------ */
+/*  Dashboard Page                                                     */
+/* ------------------------------------------------------------------ */
+
+function Dashboard({ cameras, incidents, alerts, daily, weekly, typeDist }) {
+  const onlineCams = cameras.filter((c) => c.online);
+  const totalPeople = cameras.reduce((s, c) => s + c.personCount, 0);
+  const todaysCount = incidents.filter((i) => Date.now() - i.timestamp < 86400000).length;
+  const avgConfidence = Math.round(cameras.reduce((s, c) => s + c.confidence, 0) / cameras.length);
+  const heroCam = cameras.find((c) => c.online) || cameras[0];
+  const recentIncidents = incidents.slice(0, 6);
+  const screenshots = incidents.slice(0, 8);
+
+  const modules = [
+    { key: "intrusion", label: "Intruder Detection", icon: ShieldAlert, status: "Monitoring", tone: "green" },
+    { key: "crowd", label: "Crowd Detection", icon: Users, status: `${randInt(0,3)} zones dense`, tone: "blue" },
+    { key: "restricted", label: "Restricted Area", icon: MapPin, status: "No violations", tone: "green" },
+    { key: "loitering", label: "Loitering Detection", icon: Footprints, status: "1 tracked", tone: "amber" },
+    { key: "fire", label: "Fire & Smoke", icon: Flame, status: "Clear", tone: "green" },
+    { key: "fall", label: "Fall Detection", icon: ArrowDownCircle, status: "Clear", tone: "green" },
+    { key: "fight", label: "Fight Detection", icon: Zap, status: "Clear", tone: "green" },
+  ];
+
+  // heatmap grid data
+  const heat = useMemo(() => Array.from({ length: 8 * 12 }, () => rand()), []);
+
+  return (
+    <div className="space-y-5">
+      {/* top stat row */}
+      <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 xl:grid-cols-6">
+        <StatCard label="Active Cameras" value={`${onlineCams.length}/${cameras.length}`} icon={Camera} tone="blue" sub={`${cameras.length - onlineCams.length} offline`} />
+        <StatCard label="Person Count" value={totalPeople} icon={Users} tone="blue" sub="across all zones" />
+        <StatCard label="Intruder Status" value="Clear" icon={ShieldCheck} tone="green" sub="no active threats" />
+        <StatCard label="Today's Incidents" value={todaysCount} icon={AlertTriangle} tone="amber" sub="last 24 hours" />
+        <StatCard label="AI Confidence" value={`${avgConfidence}%`} icon={Gauge} tone="green" sub="model accuracy avg" />
+        <StatCard label="Restricted Violations" value={incidents.filter(i=>i.type==='restricted' && Date.now()-i.timestamp<86400000).length} icon={MapPin} tone="red" sub="last 24 hours" />
+      </div>
+
+      <div className="grid grid-cols-1 gap-5 xl:grid-cols-3">
+        {/* live preview */}
+        <Panel title="Live CCTV Preview" icon={Video} className="xl:col-span-2" action={<Badge tone="green">LIVE</Badge>}>
+          <CameraFeed cam={heroCam} big />
+          <div className="mt-3 grid grid-cols-4 gap-2 sm:grid-cols-6">
+            {cameras.slice(0, 6).map((c) => (
+              <div key={c.id} className="flex items-center gap-1.5 rounded-md border hg-border-_241F3D hg-bg-_100E22 px-2 py-1.5">
+                {c.online ? <Wifi className="h-3 w-3 hg-text-_7C5CFF" /> : <WifiOff className="h-3 w-3 text-slate-600" />}
+                <span className="truncate font-mono hg-text-10px text-slate-400">{c.id}</span>
+              </div>
+            ))}
+          </div>
+        </Panel>
+
+        {/* alert timeline */}
+        <Panel title="Alert Timeline" icon={BellRing} action={<Badge tone={alerts.length ? "red" : "green"}>{alerts.length} live</Badge>}>
+          <div className="hg-max-h-380px space-y-3 overflow-y-auto pr-1">
+            {recentIncidents.map((inc) => (
+              <div key={inc.id} className="flex gap-3">
+                <div className="flex flex-col items-center">
+                  <span className="h-2 w-2 rounded-full" style={{ backgroundColor: inc.color }} />
+                  <span className="mt-1 h-full w-px flex-1 hg-bg-_241F3D" />
+                </div>
+                <div className="pb-3">
+                  <p className="text-xs font-medium text-slate-200">{inc.typeLabel}</p>
+                  <p className="hg-text-11px text-slate-500">{inc.cameraName} · {timeAgo(inc.timestamp)}</p>
+                  <span className={`mt-1 inline-block rounded border px-1.5 py-0.5 hg-text-9px font-semibold ${SEV_STYLES[inc.severity]}`}>{inc.severity}</span>
+                </div>
+              </div>
+            ))}
+          </div>
+        </Panel>
+      </div>
+
+      {/* detection modules */}
+      <Panel title="AI Detection Modules" icon={ScanEye}>
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-7">
+          {modules.map((m) => (
+            <div key={m.key} className="rounded-lg border hg-border-_241F3D hg-bg-_100E22 p-3">
+              <m.icon className={`h-4 w-4 ${m.tone === "green" ? "hg-text-_7C5CFF" : m.tone === "blue" ? "hg-text-_22D3EE" : "hg-text-_FFB020"}`} />
+              <p className="mt-2 hg-text-11px font-semibold leading-tight text-slate-200">{m.label}</p>
+              <p className="mt-0.5 hg-text-10px text-slate-500">{m.status}</p>
+            </div>
+          ))}
+        </div>
+      </Panel>
+
+      <div className="grid grid-cols-1 gap-5 xl:grid-cols-3">
+        <Panel title="Daily Incidents (24h)" icon={BarChart3} className="xl:col-span-2">
+          <ResponsiveContainer width="100%" height={220}>
+            <AreaChart data={daily}>
+              <defs>
+                <linearGradient id="g1" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stopColor="#7C5CFF" stopOpacity={0.35} />
+                  <stop offset="100%" stopColor="#7C5CFF" stopOpacity={0} />
+                </linearGradient>
+              </defs>
+              <CartesianGrid stroke="#241F3D" vertical={false} />
+              <XAxis dataKey="label" stroke="#475569" fontSize={10} interval={2} />
+              <YAxis stroke="#475569" fontSize={10} allowDecimals={false} />
+              <Tooltip contentStyle={{ background: "#100E22", border: "1px solid #241F3D", borderRadius: 8, fontSize: 12 }} />
+              <Area type="monotone" dataKey="incidents" stroke="#7C5CFF" fill="url(#g1)" strokeWidth={2} />
+            </AreaChart>
+          </ResponsiveContainer>
+        </Panel>
+
+        <Panel title="Incident Types" icon={AlertTriangle}>
+          <ResponsiveContainer width="100%" height={220}>
+            <PieChart>
+              <Pie data={typeDist} dataKey="value" nameKey="name" innerRadius={50} outerRadius={80} paddingAngle={3}>
+                {typeDist.map((d, i) => <Cell key={i} fill={d.color} />)}
+              </Pie>
+              <Tooltip contentStyle={{ background: "#100E22", border: "1px solid #241F3D", borderRadius: 8, fontSize: 12 }} />
+            </PieChart>
+          </ResponsiveContainer>
+        </Panel>
+      </div>
+
+      <div className="grid grid-cols-1 gap-5 xl:grid-cols-3">
+        <Panel title="Zone Activity Heatmap" icon={Grid3x3} className="xl:col-span-2">
+          <div className="grid grid-cols-12 gap-1">
+            {heat.map((v, i) => (
+              <div key={i} className="aspect-square rounded-sm" style={{ backgroundColor: `rgba(57,226,143,${0.08 + v * 0.75})` }} />
+            ))}
+          </div>
+          <div className="mt-3 flex items-center justify-between hg-text-10px text-slate-500">
+            <span>Low activity</span>
+            <div className="flex gap-1">
+              {[0.15, 0.35, 0.55, 0.75, 0.95].map((o, i) => <span key={i} className="h-2.5 w-4 rounded-sm" style={{ backgroundColor: `rgba(57,226,143,${o})` }} />)}
+            </div>
+            <span>High activity</span>
+          </div>
+        </Panel>
+
+        <Panel title="Recent Screenshots" icon={Camera}>
+          <div className="grid grid-cols-2 gap-2">
+            {screenshots.slice(0, 4).map((s) => (
+              <div key={s.id} className="relative aspect-video overflow-hidden rounded-md border hg-border-_241F3D bg-gradient-to-br hg-from-_140F2A hg-to-_0A0818">
+                <div className="absolute inset-0 opacity-10" style={{ backgroundImage: "repeating-linear-gradient(45deg,#7C5CFF 0,transparent 2px,transparent 6px)" }} />
+                <s.icon className="absolute left-1.5 top-1.5 h-3 w-3" style={{ color: s.color }} />
+                <span className="absolute bottom-1 left-1.5 font-mono hg-text-8px text-slate-400">{s.camera}</span>
+              </div>
+            ))}
+          </div>
+        </Panel>
+      </div>
+
+      <style>{`@keyframes scan { 0% { transform: translateY(-40px);} 100% { transform: translateY(400px);} }`}</style>
+    </div>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/*  Live Webcam AI Detection Feed                                     */
+/* ------------------------------------------------------------------ */
+
+const COCO_ALERT_CLASSES = {
+  person: { label: "Person Detected", type: "intrusion" },
+  knife: { label: "Weapon-like Object", type: "restricted" },
+  "fire hydrant": { label: "Fire Hydrant", type: "fire" },
+};
+
+function WebcamDetection({ onStats }) {
+  const videoRef = useRef(null);
+  const canvasRef = useRef(null);
+  const streamRef = useRef(null);
+  const modelRef = useRef(null);
+  const rafRef = useRef(null);
+
+  const [status, setStatus] = useState("idle"); // idle | requesting | loading-model | running | error
+  const [error, setError] = useState("");
+  const [detections, setDetections] = useState([]);
+  const [fps, setFps] = useState(0);
+
+  const stop = useCallback(() => {
+    if (rafRef.current) cancelAnimationFrame(rafRef.current);
+    if (streamRef.current) streamRef.current.getTracks().forEach((t) => t.stop());
+    streamRef.current = null;
+    setStatus("idle");
+    setDetections([]);
+  }, []);
+
+  const start = useCallback(async () => {
+    setError("");
+    setStatus("requesting");
+    try {
+      let stream;
+      try {
+        stream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: "user", width: { ideal: 640 }, height: { ideal: 480 } },
+          audio: false,
+        });
+      } catch {
+        // Fallback for laptops/devices that reject facingMode constraints
+        stream = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
+      }
+      streamRef.current = stream;
+      videoRef.current.srcObject = stream;
+      await videoRef.current.play();
+
+      setStatus("loading-model");
+      if (!window.tf) {
+        await loadScript("https://cdnjs.cloudflare.com/ajax/libs/tensorflow/4.20.0/tf.min.js");
+      }
+      if (!window.cocoSsd) {
+        await loadScript("https://cdnjs.cloudflare.com/ajax/libs/coco-ssd/2.2.3/coco-ssd.min.js");
+      }
+      if (!modelRef.current) {
+        modelRef.current = await window.cocoSsd.load({ base: "lite_mobilenet_v2" });
+      }
+
+      setStatus("running");
+      let lastTime = performance.now();
+      let frames = 0;
+
+      const loop = async () => {
+        if (!videoRef.current || videoRef.current.readyState < 2) {
+          rafRef.current = requestAnimationFrame(loop);
+          return;
+        }
+        const preds = await modelRef.current.detect(videoRef.current);
+        setDetections(preds);
+
+        const canvas = canvasRef.current;
+        const video = videoRef.current;
+        if (canvas && video) {
+          canvas.width = video.videoWidth;
+          canvas.height = video.videoHeight;
+          const ctx = canvas.getContext("2d");
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          preds.forEach((p) => {
+            const isPerson = p.class === "person";
+            const color = isPerson ? "#7C5CFF" : "#22D3EE";
+            ctx.strokeStyle = color;
+            ctx.lineWidth = 3;
+            ctx.strokeRect(...p.bbox);
+            const label = `${p.class.toUpperCase()} ${Math.round(p.score * 100)}%`;
+            ctx.font = "bold 14px monospace";
+            const tw = ctx.measureText(label).width;
+            ctx.fillStyle = color;
+            ctx.fillRect(p.bbox[0], p.bbox[1] - 20, tw + 10, 20);
+            ctx.fillStyle = "#FFFFFF";
+            ctx.fillText(label, p.bbox[0] + 5, p.bbox[1] - 5);
+          });
+        }
+
+        frames++;
+        const now = performance.now();
+        if (now - lastTime >= 1000) {
+          setFps(frames);
+          frames = 0;
+          lastTime = now;
+        }
+        rafRef.current = requestAnimationFrame(loop);
+      };
+      loop();
+    } catch (e) {
+      let msg = e.message || "Camera access denied or unavailable.";
+      if (e.name === "NotAllowedError" || e.name === "PermissionDeniedError") {
+        msg = "Browser blocked camera access. This usually happens when the page is loaded inside an embedded/preview frame without camera permission, or you previously clicked 'Block'.";
+      } else if (e.name === "NotFoundError") {
+        msg = "No camera device was found on this machine.";
+      } else if (e.name === "NotReadableError") {
+        msg = "The camera is already in use by another app. Close other apps using it and retry.";
+      }
+      setError(msg);
+      setStatus("error");
+    }
+  }, []);
+
+  useEffect(() => () => stop(), [stop]);
+
+  useEffect(() => {
+    if (!onStats) return;
+    const personCount = detections.filter((d) => d.class === "person").length;
+    const flagged = detections.filter((d) => COCO_ALERT_CLASSES[d.class]);
+    onStats({ personCount, detections, flagged, status, fps });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [detections, status, fps]);
+
+  return (
+    <div className="space-y-3">
+      <div className="relative overflow-hidden rounded-lg border hg-border-_241F3D bg-black" style={{ minHeight: 360 }}>
+        <video ref={videoRef} muted playsInline className="h-full w-full object-contain" style={{ display: status === "running" || status === "loading-model" ? "block" : "none" }} />
+        <canvas ref={canvasRef} className="pointer-events-none absolute inset-0 h-full w-full object-contain" />
+
+        {status !== "running" && (
+          <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 hg-bg-_0A0818">
+            {status === "idle" && (
+              <>
+                <div className="rounded-full hg-bg-_7C5CFF-10 p-3">
+                  <Camera className="h-7 w-7 hg-text-_7C5CFF" />
+                </div>
+                <p className="text-sm font-medium text-slate-300">Your real webcam — no simulated data</p>
+                <p className="max-w-xs text-center text-xs text-slate-500">Uses your device's actual camera and runs live AI object detection in-browser (TensorFlow.js + COCO-SSD).</p>
+                <button onClick={start} className="mt-1 flex items-center gap-2 rounded-lg bg-gradient-to-r hg-from-_7C5CFF hg-to-_5B3FE0 px-4 py-2 text-sm font-semibold text-white">
+                  <Video className="h-4 w-4" /> Start Webcam Detection
+                </button>
+              </>
+            )}
+            {status === "requesting" && (
+              <>
+                <RefreshCw className="h-6 w-6 animate-spin hg-text-_7C5CFF" />
+                <p className="text-sm text-slate-400">Requesting camera permission…</p>
+              </>
+            )}
+            {status === "loading-model" && (
+              <>
+                <RefreshCw className="h-6 w-6 animate-spin hg-text-_22D3EE" />
+                <p className="text-sm text-slate-400">Loading AI detection model (COCO-SSD)…</p>
+              </>
+            )}
+            {status === "error" && (
+              <div className="flex max-w-sm flex-col items-center gap-3 px-4 text-center">
+                <div className="rounded-full hg-bg-_FF3B4E-10 p-3">
+                  <XCircle className="h-7 w-7 hg-text-_FF3B4E" />
+                </div>
+                <p className="text-sm font-semibold text-slate-200">Camera permission denied</p>
+                <p className="text-xs leading-relaxed text-slate-500">{error}</p>
+                <p className="hg-text-11px leading-relaxed text-slate-600">
+                  If you're viewing this inside a preview/embedded window, open the file directly in your browser
+                  (or click the site's camera icon in the address bar) and allow access, then retry.
+                </p>
+                <button onClick={start} className="mt-1 flex items-center gap-2 rounded-lg bg-gradient-to-r hg-from-_7C5CFF hg-to-_5B3FE0 px-4 py-2 text-sm font-semibold text-white">
+                  <RefreshCw className="h-3.5 w-3.5" /> Retry
+                </button>
+              </div>
+            )}
+          </div>
+        )}
+
+        {status === "running" && (
+          <>
+            <div className="absolute left-2 top-2 flex items-center gap-1.5 rounded bg-black/60 px-1.5 py-0.5">
+              <span className="h-1.5 w-1.5 animate-pulse rounded-full hg-bg-_FF3B4E" />
+              <span className="font-mono hg-text-10px font-semibold text-slate-200">LIVE · AI ACTIVE</span>
+            </div>
+            <div className="absolute right-2 top-2 rounded bg-black/60 px-1.5 py-0.5 font-mono hg-text-10px hg-text-_7C5CFF">{fps} FPS</div>
+            <button onClick={stop} className="absolute bottom-2 right-2 flex items-center gap-1.5 rounded bg-black/60 px-2 py-1 hg-text-10px font-medium hg-text-_FF3B4E hover:bg-black/80">
+              <X className="h-3 w-3" /> Stop
+            </button>
+          </>
+        )}
+      </div>
+
+      {status === "running" && (
+        <div className="flex flex-wrap gap-1.5">
+          {detections.length === 0 && <span className="hg-text-11px text-slate-500">No objects detected in frame.</span>}
+          {detections.map((d, i) => (
+            <span key={i} className={`rounded border px-2 py-0.5 hg-text-10px font-medium ${d.class === "person" ? "hg-border-_7C5CFF-30 hg-bg-_7C5CFF-10 hg-text-_7C5CFF" : "hg-border-_22D3EE-30 hg-bg-_22D3EE-10 hg-text-_22D3EE"}`}>
+              {d.class} · {Math.round(d.score * 100)}%
+            </span>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
+function loadScript(src) {
+  return new Promise((resolve, reject) => {
+    if (document.querySelector(`script[src="${src}"]`)) return resolve();
+    const s = document.createElement("script");
+    s.src = src;
+    s.onload = resolve;
+    s.onerror = () => reject(new Error("Failed to load AI model script. Check your connection."));
+    document.head.appendChild(s);
+  });
+}
+
+/* ------------------------------------------------------------------ */
+/*  Live CCTV Page                                                    */
+/* ------------------------------------------------------------------ */
+
+function LivePage({ cameras }) {
+  const [selected, setSelected] = useState("WEBCAM");
+  const [layout, setLayout] = useState(6);
+  const [webcamStats, setWebcamStats] = useState({ personCount: 0, detections: [], flagged: [], status: "idle", fps: 0 });
+  const selCam = cameras.find((c) => c.id === selected);
+  const isWebcam = selected === "WEBCAM";
+
+  return (
+    <div className="space-y-5">
+      <div className="flex flex-wrap items-center gap-3">
+        <Badge tone="green">{cameras.filter(c=>c.online).length} Online</Badge>
+        <Badge tone="red">{cameras.filter(c=>!c.online).length} Offline</Badge>
+        <Badge tone={webcamStats.status === "running" ? "blue" : "slate"}>Webcam AI: {webcamStats.status === "running" ? "Detecting" : "Idle"}</Badge>
+        <div className="ml-auto flex items-center gap-2">
+          <span className="hg-text-11px text-slate-500">Layout:</span>
+          {[4, 6, 12].map((n) => (
+            <button key={n} onClick={() => setLayout(n)} className={`rounded-md border px-2.5 py-1 text-xs font-medium ${layout === n ? "hg-border-_7C5CFF-40 hg-bg-_7C5CFF-10 hg-text-_7C5CFF" : "hg-border-_241F3D text-slate-400"}`}>{n}</button>
+          ))}
+        </div>
+      </div>
+
+      <Panel
+        title={isWebcam ? "Focus View — Webcam (Live AI Detection)" : `Focus View — ${selCam.name}`}
+        icon={Eye}
+        action={isWebcam
+          ? <Badge tone="blue">{webcamStats.personCount} person(s)</Badge>
+          : <Badge tone={selCam.online ? "green" : "red"}>{selCam.online ? "Online" : "Offline"}</Badge>}
+      >
+        {isWebcam ? <WebcamDetection onStats={setWebcamStats} /> : <CameraFeed cam={selCam} big />}
+      </Panel>
+
+      {isWebcam && webcamStats.status === "running" && (
+        <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
+          <StatCard label="People In Frame" value={webcamStats.personCount} icon={Users} tone="blue" />
+          <StatCard label="Objects Tracked" value={webcamStats.detections.length} icon={ScanEye} tone="green" />
+          <StatCard label="Flagged Items" value={webcamStats.flagged.length} icon={AlertTriangle} tone={webcamStats.flagged.length ? "red" : "green"} />
+          <StatCard label="Inference Speed" value={`${webcamStats.fps} FPS`} icon={Activity} tone="blue" />
+        </div>
+      )}
+
+      <Panel title="Camera Grid" icon={Grid3x3}>
+        <div className={`grid gap-3 ${layout === 4 ? "grid-cols-2" : layout === 6 ? "grid-cols-2 sm:grid-cols-3" : "grid-cols-2 sm:grid-cols-3 lg:grid-cols-4"}`}>
+          <button onClick={() => setSelected("WEBCAM")} className={`text-left ${selected === "WEBCAM" ? "ring-2 hg-ring-_7C5CFF-60 rounded-lg" : ""}`}>
+            <div className="relative flex h-40 flex-col items-center justify-center gap-1.5 rounded-lg border hg-border-_241F3D bg-gradient-to-br hg-from-_140F2A hg-to-_0A0818">
+              <Video className="h-5 w-5 hg-text-_7C5CFF" />
+              <span className="hg-text-11px font-medium text-slate-300">Webcam (Live AI)</span>
+              {webcamStats.status === "running" && <span className="absolute right-2 top-2 h-1.5 w-1.5 animate-pulse rounded-full hg-bg-_FF3B4E" />}
+            </div>
+            <div className="mt-1.5 flex items-center justify-between px-0.5">
+              <p className="truncate text-xs text-slate-300">Your Device Camera</p>
+              <span className="hg-text-10px text-slate-500">Local</span>
+            </div>
+          </button>
+          {cameras.slice(0, layout - 1).map((c) => (
+            <button key={c.id} onClick={() => setSelected(c.id)} className={`text-left ${selected === c.id ? "ring-2 hg-ring-_7C5CFF-60 rounded-lg" : ""}`}>
+              <CameraFeed cam={c} />
+              <div className="mt-1.5 flex items-center justify-between px-0.5">
+                <p className="truncate text-xs text-slate-300">{c.name}</p>
+                <span className="hg-text-10px text-slate-500">{c.zone}</span>
+              </div>
+            </button>
+          ))}
+        </div>
+      </Panel>
+    </div>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/*  Incident Detection Page                                           */
+/* ------------------------------------------------------------------ */
+
+function DetectionPage({ modulesState, setModulesState }) {
+  return (
+    <div className="space-y-5">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
+        {modulesState.map((m, idx) => (
+          <Panel key={m.key} className="!p-0">
+            <div className="flex items-start justify-between p-4">
+              <div className="flex items-center gap-3">
+                <div className="rounded-lg p-2" style={{ backgroundColor: `${m.color}1A` }}>
+                  <m.icon className="h-5 w-5" style={{ color: m.color }} />
+                </div>
+                <div>
+                  <p className="text-sm font-semibold text-slate-200">{m.label}</p>
+                  <p className="hg-text-11px text-slate-500">{m.desc}</p>
+                </div>
+              </div>
+              <button
+                onClick={() => {
+                  const copy = [...modulesState];
+                  copy[idx] = { ...m, enabled: !m.enabled };
+                  setModulesState(copy);
+                }}
+                className={`relative h-5 w-9 shrink-0 rounded-full transition-colors ${m.enabled ? "hg-bg-_7C5CFF" : "hg-bg-_241F3D"}`}
+              >
+                <span className={`absolute top-0.5 h-4 w-4 rounded-full bg-white transition-transform ${m.enabled ? "translate-x-4" : "translate-x-0.5"}`} />
+              </button>
+            </div>
+            <div className="border-t hg-border-_241F3D p-4">
+              <div className="mb-1.5 flex items-center justify-between hg-text-11px">
+                <span className="text-slate-500">Live Confidence</span>
+                <span className="font-mono text-slate-300">{m.confidence}%</span>
+              </div>
+              <ProgressBar value={m.confidence} tone={m.confidence > 90 ? "green" : "amber"} />
+              <div className="mt-3 flex items-center justify-between hg-text-11px text-slate-500">
+                <span>Status</span>
+                <Badge tone={m.enabled ? "green" : "slate"}>{m.enabled ? "Active" : "Disabled"}</Badge>
+              </div>
+              <div className="mt-2 flex items-center justify-between hg-text-11px text-slate-500">
+                <span>Last event</span>
+                <span className="text-slate-400">{m.lastEvent}</span>
+              </div>
+            </div>
+          </Panel>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/*  Alerts Page                                                       */
+/* ------------------------------------------------------------------ */
+
+function AlertsPage({ alerts, ackAlert }) {
+  const [filter, setFilter] = useState("All");
+  const tabs = ["All", "Critical", "High", "Medium", "Low"];
+  const filtered = alerts.filter((a) => filter === "All" || a.severity === filter);
+
+  return (
+    <div className="space-y-5">
+      <div className="flex flex-wrap items-center gap-2">
+        {tabs.map((t) => (
+          <button key={t} onClick={() => setFilter(t)} className={`rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors ${filter === t ? "hg-border-_7C5CFF-40 hg-bg-_7C5CFF-10 hg-text-_7C5CFF" : "hg-border-_241F3D text-slate-400 hover:text-slate-200"}`}>{t}</button>
+        ))}
+        <span className="ml-auto hg-text-11px text-slate-500">{filtered.length} alerts</span>
+      </div>
+
+      <Panel className="!p-0">
+        <div className="divide-y hg-divide-_241F3D">
+          {filtered.length === 0 && <p className="p-6 text-center text-sm text-slate-500">No alerts in this category. All clear.</p>}
+          {filtered.map((a) => (
+            <div key={a.id} className="flex flex-col gap-3 p-4 sm:flex-row sm:items-center">
+              <div className="rounded-lg p-2" style={{ backgroundColor: `${a.color}1A` }}>
+                <a.icon className="h-4 w-4" style={{ color: a.color }} />
+              </div>
+              <div className="flex-1">
+                <div className="flex flex-wrap items-center gap-2">
+                  <p className="text-sm font-medium text-slate-200">{a.typeLabel}</p>
+                  <span className={`rounded border px-1.5 py-0.5 hg-text-9px font-semibold ${SEV_STYLES[a.severity]}`}>{a.severity}</span>
+                </div>
+                <p className="mt-0.5 hg-text-11px text-slate-500">{a.cameraName} ({a.camera}) · {a.zone} · {timeAgo(a.timestamp)} · {a.confidence}% confidence</p>
+              </div>
+              <button onClick={() => ackAlert(a.id)} className="flex items-center gap-1.5 self-start rounded-lg border hg-border-_241F3D hg-bg-_100E22 px-3 py-1.5 text-xs font-medium text-slate-300 hg-hover-border-_7C5CFF-40 hg-hover-text-_7C5CFF sm:self-auto">
+                <CheckCircle2 className="h-3.5 w-3.5" /> Acknowledge
+              </button>
+            </div>
+          ))}
+        </div>
+      </Panel>
+    </div>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/*  History Page                                                      */
+/* ------------------------------------------------------------------ */
+
+function HistoryPage({ incidents }) {
+  const [search, setSearch] = useState("");
+  const [sevFilter, setSevFilter] = useState("All");
+  const [page, setPage] = useState(1);
+  const perPage = 8;
+
+  const filtered = incidents.filter((i) =>
+    (sevFilter === "All" || i.severity === sevFilter) &&
+    (i.typeLabel.toLowerCase().includes(search.toLowerCase()) || i.camera.toLowerCase().includes(search.toLowerCase()) || i.id.toLowerCase().includes(search.toLowerCase()))
+  );
+  const pages = Math.max(1, Math.ceil(filtered.length / perPage));
+  const pageData = filtered.slice((page - 1) * perPage, page * perPage);
+
+  return (
+    <div className="space-y-5">
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+        <div className="relative flex-1">
+          <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-500" />
+          <input value={search} onChange={(e) => { setSearch(e.target.value); setPage(1); }} placeholder="Search by ID, type, or camera…" className="w-full rounded-lg border hg-border-_241F3D hg-bg-_100E22 py-2.5 pl-9 pr-3 text-xs text-slate-300 placeholder:text-slate-600 hg-focus-border-_7C5CFF-50 focus:outline-none" />
+        </div>
+        <select value={sevFilter} onChange={(e) => { setSevFilter(e.target.value); setPage(1); }} className="rounded-lg border hg-border-_241F3D hg-bg-_100E22 px-3 py-2.5 text-xs text-slate-300 focus:outline-none">
+          {["All", "Critical", "High", "Medium", "Low"].map((s) => <option key={s}>{s}</option>)}
+        </select>
+      </div>
+
+      <Panel className="!p-0">
+        <div className="overflow-x-auto">
+          <table className="w-full hg-min-w-720px text-left text-xs">
+            <thead>
+              <tr className="border-b hg-border-_241F3D hg-text-10px uppercase tracking-wider text-slate-500">
+                <th className="px-4 py-3 font-medium">ID</th>
+                <th className="px-4 py-3 font-medium">Type</th>
+                <th className="px-4 py-3 font-medium">Camera / Zone</th>
+                <th className="px-4 py-3 font-medium">Severity</th>
+                <th className="px-4 py-3 font-medium">Confidence</th>
+                <th className="px-4 py-3 font-medium">Timestamp</th>
+                <th className="px-4 py-3 font-medium">Status</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y hg-divide-_241F3D">
+              {pageData.map((i) => (
+                <tr key={i.id} className="hg-hover-bg-_100E22">
+                  <td className="px-4 py-3 font-mono text-slate-400">{i.id}</td>
+                  <td className="px-4 py-3">
+                    <div className="flex items-center gap-2">
+                      <i.icon className="h-3.5 w-3.5" style={{ color: i.color }} />
+                      <span className="text-slate-200">{i.typeLabel}</span>
+                    </div>
+                  </td>
+                  <td className="px-4 py-3 text-slate-400">{i.cameraName} <span className="text-slate-600">· {i.zone}</span></td>
+                  <td className="px-4 py-3"><span className={`rounded border px-1.5 py-0.5 hg-text-9px font-semibold ${SEV_STYLES[i.severity]}`}>{i.severity}</span></td>
+                  <td className="px-4 py-3 font-mono text-slate-400">{i.confidence}%</td>
+                  <td className="px-4 py-3 text-slate-500">{fmtTime(i.timestamp)}</td>
+                  <td className="px-4 py-3">
+                    <span className={`inline-flex items-center gap-1 hg-text-11px font-medium ${i.status === "Resolved" ? "hg-text-_7C5CFF" : "hg-text-_FFB020"}`}>
+                      {i.status === "Resolved" ? <CheckCircle2 className="h-3 w-3" /> : <RefreshCw className="h-3 w-3" />} {i.status}
+                    </span>
+                  </td>
+                </tr>
+              ))}
+              {pageData.length === 0 && (
+                <tr><td colSpan={7} className="px-4 py-8 text-center text-slate-500">No matching incidents found.</td></tr>
+              )}
+            </tbody>
+          </table>
+        </div>
+        <div className="flex items-center justify-between border-t hg-border-_241F3D px-4 py-3 hg-text-11px text-slate-500">
+          <span>Page {page} of {pages} · {filtered.length} records</span>
+          <div className="flex gap-1.5">
+            <button disabled={page === 1} onClick={() => setPage((p) => p - 1)} className="rounded-md border hg-border-_241F3D px-2.5 py-1 disabled:opacity-30">Prev</button>
+            <button disabled={page === pages} onClick={() => setPage((p) => p + 1)} className="rounded-md border hg-border-_241F3D px-2.5 py-1 disabled:opacity-30">Next</button>
+          </div>
+        </div>
+      </Panel>
+    </div>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/*  Reports Page                                                      */
+/* ------------------------------------------------------------------ */
+
+function ReportsPage({ daily, weekly, typeDist, incidents }) {
+  const resolved = incidents.filter((i) => i.status === "Resolved").length;
+  const avgResponse = "3m 42s";
+  return (
+    <div className="space-y-5">
+      <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
+        <StatCard label="Total Incidents" value={incidents.length} icon={AlertTriangle} tone="amber" />
+        <StatCard label="Resolved" value={resolved} icon={CheckCircle2} tone="green" sub={`${Math.round((resolved/incidents.length)*100)}% resolution rate`} />
+        <StatCard label="Avg. Response Time" value={avgResponse} icon={Clock} tone="blue" />
+        <StatCard label="Detection Accuracy" value="96.4%" icon={Gauge} tone="green" />
+      </div>
+
+      <Panel title="Weekly Incidents by Type" icon={BarChart3} action={<button className="flex items-center gap-1.5 rounded-md border hg-border-_241F3D px-2.5 py-1 hg-text-11px text-slate-400 hg-hover-text-_7C5CFF"><Download className="h-3 w-3"/> Export</button>}>
+        <ResponsiveContainer width="100%" height={280}>
+          <BarChart data={weekly}>
+            <CartesianGrid stroke="#241F3D" vertical={false} />
+            <XAxis dataKey="day" stroke="#475569" fontSize={11} />
+            <YAxis stroke="#475569" fontSize={11} allowDecimals={false} />
+            <Tooltip contentStyle={{ background: "#100E22", border: "1px solid #241F3D", borderRadius: 8, fontSize: 12 }} />
+            <Legend wrapperStyle={{ fontSize: 11 }} />
+            <Bar dataKey="Intrusion" stackId="a" fill="#FF3B4E" radius={[0,0,0,0]} />
+            <Bar dataKey="Crowd" stackId="a" fill="#22D3EE" />
+            <Bar dataKey="Restricted" stackId="a" fill="#FFB020" />
+            <Bar dataKey="Loitering" stackId="a" fill="#A78BFA" />
+            <Bar dataKey="Other" stackId="a" fill="#7C5CFF" radius={[4,4,0,0]} />
+          </BarChart>
+        </ResponsiveContainer>
+      </Panel>
+
+      <div className="grid grid-cols-1 gap-5 xl:grid-cols-2">
+        <Panel title="Daily Incident Trend" icon={TrendingUp}>
+          <ResponsiveContainer width="100%" height={240}>
+            <AreaChart data={daily}>
+              <defs>
+                <linearGradient id="g2" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stopColor="#22D3EE" stopOpacity={0.35} />
+                  <stop offset="100%" stopColor="#22D3EE" stopOpacity={0} />
+                </linearGradient>
+              </defs>
+              <CartesianGrid stroke="#241F3D" vertical={false} />
+              <XAxis dataKey="label" stroke="#475569" fontSize={10} interval={2} />
+              <YAxis stroke="#475569" fontSize={10} allowDecimals={false} />
+              <Tooltip contentStyle={{ background: "#100E22", border: "1px solid #241F3D", borderRadius: 8, fontSize: 12 }} />
+              <Area type="monotone" dataKey="incidents" stroke="#22D3EE" fill="url(#g2)" strokeWidth={2} />
+            </AreaChart>
+          </ResponsiveContainer>
+        </Panel>
+
+        <Panel title="Incident Type Breakdown" icon={AlertTriangle}>
+          <ResponsiveContainer width="100%" height={240}>
+            <PieChart>
+              <Pie data={typeDist} dataKey="value" nameKey="name" innerRadius={55} outerRadius={90} paddingAngle={3}>
+                {typeDist.map((d, i) => <Cell key={i} fill={d.color} />)}
+              </Pie>
+              <Legend wrapperStyle={{ fontSize: 10 }} />
+              <Tooltip contentStyle={{ background: "#100E22", border: "1px solid #241F3D", borderRadius: 8, fontSize: 12 }} />
+            </PieChart>
+          </ResponsiveContainer>
+        </Panel>
+      </div>
+    </div>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/*  Settings Page                                                     */
+/* ------------------------------------------------------------------ */
+
+function SettingsPage({ cameras, setCameras, modulesState, setModulesState }) {
+  const [prefs, setPrefs] = useState({ email: true, sms: false, push: true, sound: true, retention: 30 });
+  const [saved, setSaved] = useState(false);
+
+  function toggleCam(id) {
+    setCameras(cameras.map((c) => (c.id === id ? { ...c, online: !c.online } : c)));
+  }
+  function saveAll() {
+    setSaved(true);
+    setTimeout(() => setSaved(false), 2200);
+  }
+
+  return (
+    <div className="space-y-5">
+      <Panel title="Camera Configuration" icon={Camera}>
+        <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
+          {cameras.map((c) => (
+            <div key={c.id} className="flex items-center justify-between rounded-lg border hg-border-_241F3D hg-bg-_100E22 px-3 py-2.5">
+              <div>
+                <p className="text-xs font-medium text-slate-200">{c.name}</p>
+                <p className="font-mono hg-text-10px text-slate-500">{c.id} · {c.zone}</p>
+              </div>
+              <button onClick={() => toggleCam(c.id)} className={`relative h-5 w-9 shrink-0 rounded-full transition-colors ${c.online ? "hg-bg-_7C5CFF" : "hg-bg-_241F3D"}`}>
+                <span className={`absolute top-0.5 h-4 w-4 rounded-full bg-white transition-transform ${c.online ? "translate-x-4" : "translate-x-0.5"}`} />
+              </button>
+            </div>
+          ))}
+        </div>
+      </Panel>
+
+      <Panel title="Detection Sensitivity" icon={Sliders}>
+        <div className="space-y-4">
+          {modulesState.map((m, idx) => (
+            <div key={m.key}>
+              <div className="mb-1.5 flex items-center justify-between text-xs">
+                <span className="flex items-center gap-2 text-slate-300"><m.icon className="h-3.5 w-3.5" style={{ color: m.color }} />{m.label}</span>
+                <span className="font-mono text-slate-500">{m.sensitivity}%</span>
+              </div>
+              <input
+                type="range" min="0" max="100" value={m.sensitivity}
+                onChange={(e) => {
+                  const copy = [...modulesState];
+                  copy[idx] = { ...m, sensitivity: Number(e.target.value) };
+                  setModulesState(copy);
+                }}
+                className="w-full hg-accent-_7C5CFF"
+              />
+            </div>
+          ))}
+        </div>
+      </Panel>
+
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
+        <Panel title="Notification Preferences" icon={Bell}>
+          <div className="space-y-3">
+            {[
+              { key: "email", label: "Email alerts" },
+              { key: "sms", label: "SMS alerts" },
+              { key: "push", label: "Push notifications" },
+              { key: "sound", label: "Sound alarm on critical events" },
+            ].map((p) => (
+              <label key={p.key} className="flex items-center justify-between rounded-lg border hg-border-_241F3D hg-bg-_100E22 px-3 py-2.5 text-xs text-slate-300">
+                {p.label}
+                <input type="checkbox" checked={prefs[p.key]} onChange={() => setPrefs({ ...prefs, [p.key]: !prefs[p.key] })} className="hg-accent-_7C5CFF" />
+              </label>
+            ))}
+          </div>
+        </Panel>
+
+        <Panel title="System" icon={HardDrive}>
+          <div className="space-y-4">
+            <div>
+              <div className="mb-1.5 flex items-center justify-between text-xs text-slate-300">
+                <span>Footage retention</span>
+                <span className="font-mono text-slate-500">{prefs.retention} days</span>
+              </div>
+              <input type="range" min="7" max="90" value={prefs.retention} onChange={(e) => setPrefs({ ...prefs, retention: Number(e.target.value) })} className="w-full hg-accent-_22D3EE" />
+            </div>
+            <div>
+              <div className="mb-1.5 flex items-center justify-between text-xs text-slate-300">
+                <span>Storage used</span>
+                <span className="font-mono text-slate-500">742 GB / 2 TB</span>
+              </div>
+              <ProgressBar value={37} tone="blue" />
+            </div>
+            <div className="flex items-center justify-between rounded-lg border hg-border-_241F3D hg-bg-_100E22 px-3 py-2.5 text-xs text-slate-300">
+              <span>Building</span>
+              <span className="flex items-center gap-1.5 text-slate-400"><Building2 className="h-3.5 w-3.5" /> Sunrise Hostel Complex</span>
+            </div>
+          </div>
+        </Panel>
+      </div>
+
+      <div className="flex items-center gap-3">
+        <button onClick={saveAll} className="flex items-center gap-2 rounded-lg bg-gradient-to-r hg-from-_7C5CFF hg-to-_5B3FE0 px-4 py-2.5 text-sm font-semibold hg-text-_FFFFFF">
+          <Save className="h-4 w-4" /> Save Changes
+        </button>
+        {saved && <span className="flex items-center gap-1.5 text-xs hg-text-_7C5CFF"><CheckCircle2 className="h-4 w-4" /> Settings saved</span>}
+      </div>
+    </div>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/*  Root App                                                          */
+/* ------------------------------------------------------------------ */
+
+const PAGE_TITLES = {
+  dashboard: "Security Dashboard",
+  live: "Live CCTV Monitoring",
+  detection: "Incident Detection",
+  alerts: "Alerts",
+  history: "Incident History",
+  reports: "Reports & Analytics",
+  settings: "Settings",
+};
+
+export default function App() {
+  const [authed, setAuthed] = useState(false);
+  const [page, setPage] = useState("dashboard");
+  const [mobileOpen, setMobileOpen] = useState(false);
+
+  const [cameras, setCameras] = useState(makeCameras);
+  const [incidents, setIncidents] = useState(() => makeIncidentHistory(46));
+  const [alerts, setAlerts] = useState(() => makeIncidentHistory(5).map((a) => ({ ...a })));
+  const [daily, setDaily] = useState(buildDaily);
+  const [weekly] = useState(buildWeekly);
+
+  const [modulesState, setModulesState] = useState(() =>
+    INCIDENT_TYPES.map((t) => ({
+      ...t,
+      enabled: true,
+      confidence: randInt(89, 99),
+      sensitivity: randInt(60, 90),
+      desc: {
+        intrusion: "Detects unauthorized perimeter breach",
+        crowd: "Flags dense unplanned gatherings",
+        restricted: "Monitors no-entry zones",
+        loitering: "Tracks prolonged idle presence",
+        fire: "Thermal + visual smoke analysis",
+        fall: "Pose-estimation fall detection",
+        fight: "Aggressive motion pattern analysis",
+      }[t.key],
+      lastEvent: `${randInt(2, 58)}m ago`,
+    }))
+  );
+
+  // live simulation loop
+  useEffect(() => {
+    const t = setInterval(() => {
+      setCameras((prev) => prev.map((c) => c.online ? { ...c, personCount: Math.max(0, c.personCount + randInt(-1, 1)), confidence: Math.min(99, Math.max(88, c.confidence + randInt(-1, 1))) } : c));
+      setModulesState((prev) => prev.map((m) => ({ ...m, confidence: Math.min(99, Math.max(85, m.confidence + randInt(-2, 2))) })));
+    }, 3500);
+    return () => clearInterval(t);
+  }, []);
+
+  const typeDist = useMemo(() => {
+    const counts = {};
+    incidents.forEach((i) => { counts[i.type] = (counts[i.type] || 0) + 1; });
+    return INCIDENT_TYPES.map((t) => ({ name: t.label, value: counts[t.key] || 0, color: t.color })).filter((d) => d.value > 0);
+  }, [incidents]);
+
+  function ackAlert(id) {
+    setAlerts((prev) => prev.filter((a) => a.id !== id));
+  }
+
+  return (
+    <>
+      <GlobalStyles />
+      {!authed ? (
+        <LoginPage onLogin={() => setAuthed(true)} />
+      ) : (
+        <div className="flex min-h-screen hg-bg-_06040F text-slate-200">
+          <Sidebar page={page} setPage={setPage} mobileOpen={mobileOpen} setMobileOpen={setMobileOpen} alertCount={alerts.length} />
+          <div className="flex min-h-screen flex-1 flex-col">
+            <Topbar title={PAGE_TITLES[page]} setMobileOpen={setMobileOpen} alertCount={alerts.length} onLogout={() => setAuthed(false)} />
+            <main className="flex-1 p-4 sm:p-6">
+              {page === "dashboard" && <Dashboard cameras={cameras} incidents={incidents} alerts={alerts} daily={daily} weekly={weekly} typeDist={typeDist} />}
+              {page === "live" && <LivePage cameras={cameras} />}
+              {page === "detection" && <DetectionPage modulesState={modulesState} setModulesState={setModulesState} />}
+              {page === "alerts" && <AlertsPage alerts={alerts} ackAlert={ackAlert} />}
+              {page === "history" && <HistoryPage incidents={incidents} />}
+              {page === "reports" && <ReportsPage daily={daily} weekly={weekly} typeDist={typeDist} incidents={incidents} />}
+              {page === "settings" && <SettingsPage cameras={cameras} setCameras={setCameras} modulesState={modulesState} setModulesState={setModulesState} />}
+            </main>
+          </div>
+        </div>
+      )}
+    </>
+  );
+}
